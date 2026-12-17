@@ -1,0 +1,155 @@
+<div class="sentiment-page" lang="id">
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="icon-library" aria-hidden="true">
+  <defs>
+    <symbol id="lucide-square-pen" viewBox="0 0 24 24">
+      <path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+      <path d="M18.375 2.625a2.121 2.121 0 0 1 3 3L12.36 14.64a2 2 0 0 1-.854.506l-3.059.895a.5.5 0 0 1-.62-.62l.895-3.059a2 2 0 0 1 .506-.854z"/>
+    </symbol>
+    <symbol id="lucide-chart-column" viewBox="0 0 24 24">
+      <path d="M3 3v16a2 2 0 0 0 2 2h16M18 17V9M13 17V5M8 17v-3"/>
+    </symbol>
+    <symbol id="lucide-cpu" viewBox="0 0 24 24">
+      <rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/>
+      <path d="M15 2v2m0 16v2M2 15h2m16 0h2M2 9h2m16 0h2M9 2v2m0 16v2"/>
+    </symbol>
+    <symbol id="lucide-chart-no-axes-combined" viewBox="0 0 24 24">
+      <path d="M12 16v5m4-7v7m4-11v11M22 3l-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.708 0L2 15m2 3v3m4-7v7"/>
+    </symbol>
+    <symbol id="lucide-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+    </symbol>
+    <symbol id="lucide-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/><path d="M12 16v-4m0-4h.01"/>
+    </symbol>
+  </defs>
+</svg>
+  <header class="hero">
+    <div class="container hero-inner">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 4v-4A2.5 2.5 0 0 1 3 12.5v-7Z"/></svg>
+      </div>
+      <div>
+        <h1>Analisis Sentimen</h1>
+        <p class="hero-description">Kenali sentimen positif, netral, atau negatif dalam teks berbahasa Indonesia dengan IndoBERT.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="panel input-panel">
+      <div class="section-heading">
+        <span class="icon-tile"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lucide-square-pen"/></svg></span>
+        <div>
+          <h2>Masukkan Teks</h2>
+          <p>Ketik atau tempel teks yang ingin dianalisis.</p>
+        </div>
+      </div>
+
+      <label class="sr-only" for="reviewText">Teks yang ingin dianalisis</label>
+      <textarea id="reviewText" maxlength="5000" aria-describedby="inputHint errorMessage" placeholder="Misalnya, proses pengajuannya mudah dan cepat."></textarea>
+      <div class="textarea-meta"><span id="inputHint">Hindari memasukkan data pribadi.</span><span><span id="charCount">0</span> / 5.000 karakter</span></div>
+
+      <div class="examples">
+        <span>Coba contoh</span>
+        <button type="button" class="example-chip" data-text="Aplikasi sangat membantu dan proses pencairannya cepat">Positif</button>
+        <button type="button" class="example-chip" data-text="Saya ingin mengetahui proses pengajuan pinjaman">Netral</button>
+        <button type="button" class="example-chip" data-text="Saya kecewa pengajuan pinjaman selalu ditolak">Negatif</button>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="analyzeBtn" class="btn-primary">
+          <span>Deteksi Sentimen</span>
+        </button>
+        <button type="button" id="resetBtn" class="btn-secondary">Reset</button>
+      </div>
+      <p id="errorMessage" class="error-message" role="alert"></p>
+    </section>
+
+    <section class="panel result-panel" id="resultPanel">
+      <div class="section-heading">
+        <span class="icon-tile"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lucide-chart-column"/></svg></span>
+        <div>
+          <h2>Hasil Analisis</h2>
+          <p>Prediksi sentimen dan tingkat keyakinan model.</p>
+        </div>
+      </div>
+
+      <div id="emptyResult" class="empty-result">
+        <div class="empty-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H9l-5 4z M8 9h8m-8 3h5"/></svg></div>
+        <p>Masukkan teks lalu tekan <strong>Deteksi Sentimen</strong>.</p>
+      </div>
+
+      <div aria-live="polite" id="resultContent" class="result-content hidden">
+        <div class="result-summary">
+          <div id="sentimentIcon" class="sentiment-icon"></div>
+          <div>
+            <p class="result-label">Sentimen Terdeteksi</p>
+            <h3 id="sentimentName">-</h3>
+          </div>
+          <div class="confidence">
+            <p>Keyakinan model</p>
+            <strong id="confidenceValue">0%</strong>
+          </div>
+        </div>
+
+        <div class="probability-list">
+          <div class="prob-row">
+            <div class="prob-label"><span>Positif</span><strong id="positiveValue">0%</strong></div>
+            <div class="progress"><div id="positiveBar" class="progress-bar positive"></div></div>
+          </div>
+          <div class="prob-row">
+            <div class="prob-label"><span>Netral</span><strong id="neutralValue">0%</strong></div>
+            <div class="progress"><div id="neutralBar" class="progress-bar neutral"></div></div>
+          </div>
+          <div class="prob-row">
+            <div class="prob-label"><span>Negatif</span><strong id="negativeValue">0%</strong></div>
+            <div class="progress"><div id="negativeBar" class="progress-bar negative"></div></div>
+          </div>
+        </div>
+        <p id="limitNote" class="limit-note" hidden>Teks melebihi batas 512 token. Hasil hanya mencakup bagian awal teks.</p>
+        <details id="processing" hidden>
+          <summary>Detail pemrosesan teks</summary>
+          <div class="processing-text">
+            <strong>Setelah dibersihkan</strong>
+            <p id="cleaned"></p>
+            <strong>Setelah normalisasi</strong>
+            <p id="normalized"></p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="panel model-panel">
+      <div class="section-heading">
+        <span class="icon-tile"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lucide-cpu"/></svg></span>
+        <h2>Informasi Model</h2>
+      </div>
+      <div class="model-description">
+        <p><strong>IndoBERT Base P1</strong> dilatih selama 5 epoch menggunakan 10.500 ulasan. Sebanyak 3.000 ulasan digunakan untuk validasi dan 1.500 untuk pengujian internal.</p>
+        <p>Dataset terdiri atas 5.000 ulasan per kelas sentimen positif, netral, dan negatif yang diberi label otomatis oleh RoBERTa.</p>
+      </div>
+      <hr class="model-divider">
+      <section class="performance">
+        <div class="section-heading">
+          <span class="icon-tile"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lucide-chart-no-axes-combined"/></svg></span>
+          <h2>Performa Model</h2>
+          <span class="test-badge">Uji internal</span>
+        </div>
+        <dl class="metrics">
+          <div class="metric">
+            <dt><span class="metric-icon"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lucide-target"/></svg></span>Akurasi</dt>
+            <dd>94,47%</dd>
+          </div>
+          <div class="metric">
+            <dt><span class="metric-icon violet"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#lucide-chart-column"/></svg></span>Macro F1</dt>
+            <dd>94,47%</dd>
+          </div>
+        </dl>
+      </section>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">Analisis Sentimen · Ulasan Uatas</div>
+  </footer>
+</div>

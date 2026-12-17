@@ -1,0 +1,6 @@
+streamlit>=1.57,<2
+torch>=2.4,<3
+transformers>=4.45,<5
+safetensors>=0.4
+pandas>=2,<3
+emoji>=2,<3
