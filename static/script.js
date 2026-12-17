@@ -24,9 +24,6 @@ export default function({parentElement, data, setTriggerValue}) {
     el("emptyResult").classList.remove("hidden");
     el("resultContent").classList.add("hidden");
     el("errorMessage").textContent = "";
-    if (el("processing")) el("processing").open = false;
-    if (el("cleaned")) el("cleaned").textContent = "";
-    if (el("normalized")) el("normalized").textContent = "";
   }
 
   function changed() {
@@ -57,8 +54,6 @@ export default function({parentElement, data, setTriggerValue}) {
     const icon = el("sentimentIcon");
     icon.className = "sentiment-icon " + key;
     icon.textContent = marks[key];
-    if (el("cleaned")) el("cleaned").textContent = result.preprocessing.lowercase_clean;
-    if (el("normalized")) el("normalized").textContent = result.preprocessing.normalized;
     if (el("limitNote")) el("limitNote").hidden = !result.truncated;
     for (const field of Object.keys(names)) {
       const value = result.probabilities[field];
@@ -94,7 +89,6 @@ export default function({parentElement, data, setTriggerValue}) {
     if (data.error) el("errorMessage").textContent = data.error;
     else {
       present(data);
-      el("processing").hidden = false;
     }
   }
 }
